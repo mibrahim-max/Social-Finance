@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workforce & Education Portfolio Dashboard · Social Finance</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f3; color: #1a1a1a; padding: 2rem; min-height: 100vh; }
+  .page-wrap { max-width: 900px; margin: 0 auto; }
+  .page-header { margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 0.5px solid rgba(0,0,0,0.1); display: flex; align-items: flex-end; justify-content: space-between; }
+  .page-header h1 { font-size: 20px; font-weight: 500; color: #1a1a1a; }
+  .page-header p { font-size: 13px; color: #888; margin-top: 4px; }
+  .tag { font-size: 11px; background: #e8f3e8; color: #3B6D11; border-radius: 6px; padding: 4px 10px; font-weight: 500; }
+  .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+  .metric-card { background: #efefed; border-radius: 8px; padding: 14px 16px; }
+  .metric-label { font-size: 12px; color: #888; margin-bottom: 4px; }
+  .metric-value { font-size: 22px; font-weight: 500; color: #1a1a1a; }
+  .metric-sub { font-size: 11px; margin-top: 4px; }
+  .metric-up { color: #3B6D11; }
+  .metric-neutral { color: #888; }
+  .charts-row { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; margin-bottom: 1.5rem; }
+  .chart-card { background: #fff; border: 0.5px solid rgba(0,0,0,0.1); border-radius: 12px; padding: 1rem 1.25rem; }
+  .chart-title { font-size: 13px; font-weight: 500; color: #1a1a1a; margin-bottom: 3px; }
+  .chart-sub { font-size: 11px; color: #888; margin-bottom: 12px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; font-size: 11px; color: #888; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 4px; vertical-align: middle; }
+  .bottom-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .table-card { background: #fff; border: 0.5px solid rgba(0,0,0,0.1); border-radius: 12px; padding: 1rem 1.25rem; }
+  .partner-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .partner-table th { color: #888; font-weight: 500; text-align: left; padding: 0 8px 8px 0; border-bottom: 0.5px solid rgba(0,0,0,0.08); }
+  .partner-table td { padding: 8px 8px 8px 0; border-bottom: 0.5px solid rgba(0,0,0,0.06); color: #1a1a1a; vertical-align: middle; }
+  .partner-table tr:last-child td { border-bottom: none; }
+  .badge { display: inline-block; font-size: 10px; font-weight: 500; border-radius: 4px; padding: 2px 7px; }
+  .badge-green { background: #EAF3DE; color: #3B6D11; }
+  .badge-amber { background: #FAEEDA; color: #854F0B; }
+  .badge-red { background: #FCEBEB; color: #A32D2D; }
+  .footer { margin-top: 2rem; font-size: 11px; color: #aaa; text-align: center; padding-top: 1rem; border-top: 0.5px solid rgba(0,0,0,0.08); }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <div class="page-header">
+    <div>
+      <h1>Workforce & Education portfolio</h1>
+      <p>Q1 2026 · Active fund snapshot · Mock data</p>
+    </div>
+    <span class="tag">Social Finance · Associate candidate sample</span>
+  </div>
+
+  <div class="metric-grid">
+    <div class="metric-card">
+      <p class="metric-label">Capital deployed</p>
+      <p class="metric-value">$47.2M</p>
+      <p class="metric-sub metric-up">↑ +12% vs prior year</p>
+    </div>
+    <div class="metric-card">
+      <p class="metric-label">Learners served</p>
+      <p class="metric-value">3,840</p>
+      <p class="metric-sub metric-up">↑ +18% vs prior year</p>
+    </div>
+    <div class="metric-card">
+      <p class="metric-label">Job placement rate</p>
+      <p class="metric-value">74%</p>
+      <p class="metric-sub metric-up">↑ +4pts vs prior year</p>
+    </div>
+    <div class="metric-card">
+      <p class="metric-label">Avg. wage gain</p>
+      <p class="metric-value">$18,400</p>
+      <p class="metric-sub metric-neutral">post-placement</p>
+    </div>
+  </div>
+
+  <div class="charts-row">
+    <div class="chart-card">
+      <p class="chart-title">Loan disbursements by quarter</p>
+      <p class="chart-sub">$ millions · learner loans + provider working capital</p>
+      <div class="legend">
+        <span><span class="legend-dot" style="background:#185FA5;"></span>Learner loans</span>
+        <span><span class="legend-dot" style="background:#1D9E75;"></span>Provider capital</span>
+        <span><span class="legend-dot" style="background:#EF9F27;"></span>Employer incentives</span>
+      </div>
+      <div style="position:relative; width:100%; height:200px;">
+        <canvas id="disbChart" role="img" aria-label="Stacked bar chart of loan disbursements by quarter Q2 2024 through Q1 2026.">Disbursements grew from $7M in Q2 2024 to $14.5M in Q1 2026.</canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <p class="chart-title">Outcome funnel</p>
+      <p class="chart-sub">Cohort completion to wage gain · current cycle</p>
+      <div style="position:relative; width:100%; height:230px;">
+        <canvas id="funnelChart" role="img" aria-label="Horizontal bar chart showing learner funnel from enrolled to wage gain achieved.">3,840 enrolled; 3,264 completed; 2,842 placed; 2,150 with wage gain.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-row">
+    <div class="table-card">
+      <p class="chart-title">Training provider partners</p>
+      <p class="chart-sub" style="margin-bottom:12px;">Performance vs. outcome targets</p>
+      <table class="partner-table">
+        <thead>
+          <tr>
+            <th>Provider</th>
+            <th>Sector</th>
+            <th>Placement</th>
+            <th>vs. target</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>TechBridge Institute</td><td style="color:#888;">Tech</td><td>82%</td><td style="color:#3B6D11;">+7pts</td><td><span class="badge badge-green">On track</span></td></tr>
+          <tr><td>HealthPath Academy</td><td style="color:#888;">Healthcare</td><td>79%</td><td style="color:#3B6D11;">+4pts</td><td><span class="badge badge-green">On track</span></td></tr>
+          <tr><td>BuildForce Training</td><td style="color:#888;">Trades</td><td>71%</td><td style="color:#854F0B;">-1pt</td><td><span class="badge badge-amber">Monitor</span></td></tr>
+          <tr><td>CodeReady Academy</td><td style="color:#888;">Tech</td><td>68%</td><td style="color:#A32D2D;">-4pts</td><td><span class="badge badge-red">At risk</span></td></tr>
+          <tr><td>CareersNow</td><td style="color:#888;">Logistics</td><td>76%</td><td style="color:#3B6D11;">+1pt</td><td><span class="badge badge-green">On track</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chart-card">
+      <p class="chart-title">Repayment health by cohort</p>
+      <p class="chart-sub">% of learner loans current · 2023–2025 cohorts</p>
+      <div class="legend">
+        <span><span class="legend-dot" style="background:#185FA5;"></span>Current</span>
+        <span><span class="legend-dot" style="background:#EF9F27;"></span>30–90 days late</span>
+        <span><span class="legend-dot" style="background:#E24B4A;"></span>90+ days</span>
+      </div>
+      <div style="position:relative; width:100%; height:200px;">
+        <canvas id="repayChart" role="img" aria-label="Stacked bar chart showing repayment health across 2023, 2024, and 2025 cohorts.">2023: 88% current; 2024: 83% current; 2025: 76% current.</canvas>
+      </div>
+    </div>
+  </div>
+
+  <p class="footer">Mock data created for illustrative purposes · Built by Associate candidate · Social Finance role application 2026</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+  new Chart(document.getElementById('disbChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Q2 24','Q3 24','Q4 24','Q1 25','Q2 25','Q3 25','Q4 25','Q1 26'],
+      datasets: [
+        { label: 'Learner loans', data: [4.2,4.8,5.1,5.6,6.0,6.4,7.1,7.8], backgroundColor: '#185FA5', borderRadius: 2 },
+        { label: 'Provider capital', data: [2.1,2.4,2.6,2.9,3.2,3.5,3.9,4.4], backgroundColor: '#1D9E75', borderRadius: 2 },
+        { label: 'Employer incentives', data: [0.7,0.9,1.0,1.2,1.4,1.6,1.8,2.3], backgroundColor: '#EF9F27', borderRadius: 2 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { mode: 'index', intersect: false } },
+      scales: {
+        x: { stacked: true, ticks: { color: '#888', font: { size: 11 } }, grid: { display: false } },
+        y: { stacked: true, ticks: { color: '#888', font: { size: 11 }, callback: v => '$' + v + 'M' }, grid: { color: 'rgba(0,0,0,0.05)' }, border: { display: false } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('funnelChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Enrolled','Completed','Placed','Wage gain'],
+      datasets: [{ label: 'Learners', data: [3840,3264,2842,2150], backgroundColor: ['#185FA5','#378ADD','#85B7EB','#B5D4F4'], borderRadius: 3 }]
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' ' + ctx.raw.toLocaleString() + ' learners' } } },
+      scales: {
+        x: { ticks: { color: '#888', font: { size: 11 }, callback: v => v.toLocaleString() }, grid: { color: 'rgba(0,0,0,0.05)' }, border: { display: false } },
+        y: { ticks: { color: '#888', font: { size: 11 } }, grid: { display: false } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('repayChart'), {
+    type: 'bar',
+    data: {
+      labels: ['2023 cohort','2024 cohort','2025 cohort'],
+      datasets: [
+        { label: 'Current', data: [88,83,76], backgroundColor: '#185FA5', borderRadius: 2 },
+        { label: '30–90 days late', data: [8,11,14], backgroundColor: '#EF9F27', borderRadius: 2 },
+        { label: '90+ days', data: [4,6,10], backgroundColor: '#E24B4A', borderRadius: 2 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { mode: 'index', intersect: false, callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + ctx.raw + '%' } } },
+      scales: {
+        x: { stacked: true, ticks: { color: '#888', font: { size: 11 } }, grid: { display: false } },
+        y: { stacked: true, max: 100, ticks: { color: '#888', font: { size: 11 }, callback: v => v + '%' }, grid: { color: 'rgba(0,0,0,0.05)' }, border: { display: false } }
+      }
+    }
+  });
+</script>
+</body>
+</html>
